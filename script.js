@@ -36,6 +36,9 @@ document.addEventListener("DOMContentLoaded", () => {
         // Dynamically inject the hamburger button if the header exists
         const hamburgerBtn = document.createElement("button");
         hamburgerBtn.className = "hamburger-btn";
+        hamburgerBtn.type = "button";
+        hamburgerBtn.setAttribute("aria-label", "Toggle navigation menu");
+        hamburgerBtn.setAttribute("aria-expanded", "false");
         hamburgerBtn.innerHTML = `
             <span class="hamburger-line"></span>
             <span class="hamburger-line"></span>
@@ -43,20 +46,38 @@ document.addEventListener("DOMContentLoaded", () => {
         `;
         siteHeader.appendChild(hamburgerBtn);
 
+        const closeMobileNav = () => {
+            siteHeader.classList.remove("nav-open");
+            hamburgerBtn.setAttribute("aria-expanded", "false");
+            document.body.style.overflow = "";
+        };
+
         // Toggle nav-open class on click
         hamburgerBtn.addEventListener("click", () => {
-            siteHeader.classList.toggle("nav-open");
+            const isOpen = siteHeader.classList.toggle("nav-open");
+            hamburgerBtn.setAttribute("aria-expanded", String(isOpen));
             // Prevent body scroll when menu is open
-            document.body.style.overflow = siteHeader.classList.contains("nav-open") ? "hidden" : "";
+            document.body.style.overflow = isOpen ? "hidden" : "";
         });
 
         // Close menu when a navigation link is clicked
         const navLinks = siteHeader.querySelectorAll(".main-nav a");
         navLinks.forEach(link => {
-            link.addEventListener("click", () => {
-                siteHeader.classList.remove("nav-open");
-                document.body.style.overflow = "";
-            });
+            link.addEventListener("click", closeMobileNav);
+        });
+
+        // Close menu on Escape key
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape" && siteHeader.classList.contains("nav-open")) {
+                closeMobileNav();
+            }
+        });
+
+        // Reset menu state when resizing back to desktop breakpoint
+        window.addEventListener("resize", () => {
+            if (window.innerWidth > 920 && siteHeader.classList.contains("nav-open")) {
+                closeMobileNav();
+            }
         });
     }
 

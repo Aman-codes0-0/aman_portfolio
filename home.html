@@ -66,7 +66,7 @@
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&family=Outfit:wght@100..900&display=swap"
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&family=JetBrains+Mono:wght@500;700&family=Outfit:wght@100..900&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
@@ -127,12 +127,11 @@
             <!-- Hero Section -->
             <section id="home" class="hero-section">
                 <div class="hero-content">
-                    <div style="margin-bottom: 1.5rem; margin-top: 0.5rem;">
-                        <h2 class="greeting" style="display: inline-block; background-color: #1a1a1a; padding: 8px 20px; font-size: 1.2rem; transform: rotate(-2deg); box-shadow: 5px 5px 0 var(--accent-blue); border: 2px solid var(--border-color); border-radius: 4px;">
-                            <span style="font-family: 'JetBrains Mono', monospace; font-weight: 800; color: #00ff41;">aman@dev:~$</span> 
-                            <span style="font-family: 'Caveat', cursive; font-size: 1.6rem; margin-left: 10px; color: #f0f0f0; letter-spacing: 0.5px;">Building software with logic and purpose<span style="animation: blink-cursor 1s step-end infinite; color: var(--accent-yellow);">_</span></span>
+                    <div class="hero-greeting-wrap">
+                        <h2 class="greeting hero-greeting-terminal">
+                            <span class="hero-prompt-user">aman@dev:~$</span>
+                            <span class="hero-prompt-text">Building software with logic and purpose<span class="hero-cursor">_</span></span>
                         </h2>
-                        <style>@keyframes blink-cursor { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }</style>
                     </div>
                     <h1 class="main-title">I'm Aman.</h1>
                     <p class="hero-description">
@@ -272,7 +271,7 @@
             <section id="education-languages" class="ed-lang-section">
                 <div class="skills-grid-wide">
                     <!-- Education -->
-                    <div>
+                    <div class="ed-lang-col">
                         <div class="section-title brutalist-box highlight-yellow box-shadow-main full-width-title">
                             EDUCATION</div>
                         <div class="brutalist-box box-shadow-main ed-lang-box">
@@ -284,7 +283,7 @@
                     </div>
 
                     <!-- Languages -->
-                    <div>
+                    <div class="ed-lang-col">
                         <div class="section-title brutalist-box highlight-yellow box-shadow-main full-width-title">
                             LANGUAGES</div>
                         <div class="brutalist-box box-shadow-main ed-lang-box">
